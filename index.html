@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IA en la Vida Cotidiana | ALMM</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #fbfcfe;
+      --surface: #ffffff;
+      --text: #172033;
+      --muted: #657184;
+      --line: #dce6ef;
+      --teal: #0f9f8f;
+      --red: #d94b5c;
+      --blue: #3d5a80;
+      --shadow: 0 18px 42px rgba(23, 32, 51, .10);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Syne", sans-serif;
+      color: var(--text);
+      background:
+        linear-gradient(rgba(61, 90, 128, .06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(61, 90, 128, .06) 1px, transparent 1px),
+        var(--bg);
+      background-size: 56px 56px;
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, .92);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(15, 159, 143, .18);
+    }
+
+    .topbar {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 14px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      background: var(--teal);
+      color: white;
+      font-family: "Bebas Neue", sans-serif;
+      font-size: 1.4rem;
+      box-shadow: 0 10px 24px rgba(15, 159, 143, .24);
+    }
+
+    .brand-title {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(1.5rem, 4vw, 2.2rem);
+      line-height: .95;
+      letter-spacing: 1px;
+    }
+
+    .brand-sub {
+      color: var(--muted);
+      font-family: "Space Mono", monospace;
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--blue);
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font-family: "Space Mono", monospace;
+      font-size: .72rem;
+      text-transform: uppercase;
+    }
+
+    .hero {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      min-height: 78vh;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 500px);
+      gap: 38px;
+      align-items: center;
+      padding: 76px 0 54px;
+    }
+
+    .eyebrow {
+      color: var(--teal);
+      font-family: "Space Mono", monospace;
+      font-size: .8rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    h1, h2, h3 {
+      font-family: "Bebas Neue", sans-serif;
+      line-height: .95;
+      letter-spacing: 1px;
+    }
+
+    h1 {
+      font-size: clamp(4rem, 12vw, 8.5rem);
+    }
+
+    .outline {
+      display: block;
+      color: transparent;
+      -webkit-text-stroke: 2px var(--teal);
+    }
+
+    .red {
+      color: var(--red);
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 0 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 6px;
+      color: white;
+      background: var(--teal);
+      font-family: "Space Mono", monospace;
+      font-size: .78rem;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+      text-transform: uppercase;
+      box-shadow: 0 12px 24px rgba(15, 159, 143, .22);
+    }
+
+    .btn.secondary {
+      background: var(--red);
+      box-shadow: 0 12px 24px rgba(217, 75, 92, .18);
+    }
+
+    .hero-image {
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line);
+      background: white;
+    }
+
+    .hero-image img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+    }
+
+    .section {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 76px 0;
+    }
+
+    .section-header {
+      margin-bottom: 30px;
+    }
+
+    .section-tag {
+      color: var(--muted);
+      font-family: "Space Mono", monospace;
+      font-size: .78rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section h2 {
+      font-size: clamp(2.7rem, 7vw, 5rem);
+    }
+
+    .intro-box,
+    .reflection,
+    .sources {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(255, 255, 255, .88);
+      padding: clamp(22px, 4vw, 36px);
+      box-shadow: var(--shadow);
+    }
+
+    .intro-box p,
+    .reflection p {
+      color: var(--muted);
+      font-size: clamp(1rem, 2vw, 1.16rem);
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: white;
+      overflow: hidden;
+      box-shadow: 0 12px 30px rgba(23, 32, 51, .08);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .card-body {
+      padding: 18px;
+    }
+
+    .card-kicker {
+      color: var(--teal);
+      font-family: "Space Mono", monospace;
+      font-size: .72rem;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+
+    .card.con .card-kicker {
+      color: var(--red);
+    }
+
+    .card h3 {
+      font-size: 1.75rem;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: .95rem;
+    }
+
+    .example {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      color: var(--text) !important;
+      font-size: .92rem;
+    }
+
+    .example strong {
+      color: var(--blue);
+    }
+
+    .reflection-wrap {
+      background: linear-gradient(135deg, rgba(15, 159, 143, .08), rgba(200, 150, 44, .09));
+      border-block: 1px solid rgba(15, 159, 143, .18);
+      margin-top: 28px;
+    }
+
+    .reflection {
+      text-align: center;
+    }
+
+    .reflection h2 {
+      margin-bottom: 20px;
+      color: var(--teal);
+    }
+
+    .reflection p {
+      margin: 0 auto;
+      color: var(--text);
+      font-weight: 600;
+      line-height: 1.9;
+    }
+
+    .sources h2 {
+      color: var(--blue);
+      margin-bottom: 18px;
+    }
+
+    .sources-list {
+      list-style: none;
+      display: grid;
+      gap: 12px;
+    }
+
+    .sources-list a {
+      display: block;
+      border-left: 4px solid var(--teal);
+      padding: 12px 14px;
+      border-radius: 6px;
+      background: #f5f9fc;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    footer {
+      margin-top: 40px;
+      background: #172033;
+      color: white;
+      padding: 34px 16px;
+      text-align: center;
+    }
+
+    .footer-title {
+      font-family: "Bebas Neue", sans-serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      letter-spacing: 2px;
+      color: #9ee6dc;
+      margin-bottom: 10px;
+    }
+
+    .footer-lines {
+      display: grid;
+      gap: 6px;
+      color: rgba(255, 255, 255, .78);
+      font-family: "Space Mono", monospace;
+      font-size: .82rem;
+    }
+
+    @media (max-width: 980px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-image img {
+        aspect-ratio: 16 / 9;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      nav {
+        justify-content: flex-start;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 44px;
+      }
+
+      h1 {
+        font-size: 4rem;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .card img {
+        height: 210px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-mark">IA</div>
+        <div>
+          <div class="brand-title">Inteligencia Artificial en la Vida Cotidiana</div>
+          <div class="brand-sub">Tecnología cotidiana, ventajas y desventajas</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#ventajas">Ventajas</a>
+        <a href="#desventajas">Desventajas</a>
+        <a href="#fuentes">Fuentes</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div>
+        <p class="eyebrow">Cultura Digital II</p>
+
+        <h1>
+          Inteligencia
+          <span class="outline">Artificial</span>
+          <span class="red">¿Aliada o riesgo?</span>
+        </h1>
+
+        <p>
+          La IA ya está presente en buscadores, teléfonos, redes sociales,
+          videojuegos, servicios de streaming y herramientas escolares.
+          Conocer sus ventajas y desventajas nos ayuda a usarla con
+          responsabilidad, creatividad y pensamiento crítico.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn" href="#ventajas">Ver ventajas</a>
+          <a class="btn secondary" href="#desventajas">Ver desventajas</a>
+        </div>
+      </div>
+
+      <figure class="hero-image">
+        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=1100&q=85" alt="Persona usando tecnología con inteligencia artificial">
+      </figure>
+    </section>
+
+    <section class="section" id="introduccion">
+      <div class="section-header">
+        <p class="section-tag">Introducción</p>
+        <h2>¿Qué es la tecnología cotidiana?</h2>
+      </div>
+
+      <div class="intro-box">
+        <p>
+          La tecnología cotidiana es el conjunto de herramientas digitales y
+          dispositivos que usamos todos los días para estudiar, comunicarnos,
+          entretenernos, comprar, transportarnos o resolver problemas. Incluye
+          desde el celular y las aplicaciones de mensajería hasta los asistentes
+          virtuales, los algoritmos de recomendación y las plataformas educativas.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="ventajas">
+      <div class="section-header">
+        <p class="section-tag">Ventajas</p>
+        <h2 style="color: var(--teal);">4 ventajas de la IA</h2>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=700&q=85" alt="Estudiantes aprendiendo con tecnología">
+          <div class="card-body">
+            <p class="card-kicker">Ventaja 01</p>
+            <h3>Apoyo al aprendizaje</h3>
+            <p>La IA puede explicar temas, proponer ejercicios y adaptar el ritmo de estudio a cada estudiante.</p>
+            <p class="example"><strong>Ejemplo:</strong> un tutor virtual ayuda a repasar matemáticas y corrige errores paso a paso.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=700&q=85" alt="Tecnología médica en un hospital">
+          <div class="card-body">
+            <p class="card-kicker">Ventaja 02</p>
+            <h3>Mejor atención médica</h3>
+            <p>Puede analizar imágenes, detectar patrones y apoyar a especialistas para encontrar enfermedades con rapidez.</p>
+            <p class="example"><strong>Ejemplo:</strong> sistemas que revisan radiografías para señalar posibles señales de enfermedad.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700&q=85" alt="Persona trabajando con computadora">
+          <div class="card-body">
+            <p class="card-kicker">Ventaja 03</p>
+            <h3>Ahorro de tiempo</h3>
+            <p>Automatiza tareas repetitivas, organiza información y permite concentrarse en actividades más creativas.</p>
+            <p class="example"><strong>Ejemplo:</strong> redactar borradores, resumir textos largos o clasificar datos en menos tiempo.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=700&q=85" alt="Pantalla de seguridad digital">
+          <div class="card-body">
+            <p class="card-kicker">Ventaja 04</p>
+            <h3>Más seguridad digital</h3>
+            <p>Ayuda a detectar fraudes, identificar accesos extraños y proteger cuentas o sistemas.</p>
+            <p class="example"><strong>Ejemplo:</strong> bancos que bloquean compras sospechosas cuando detectan movimientos inusuales.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="desventajas">
+      <div class="section-header">
+        <p class="section-tag">Desventajas</p>
+        <h2 style="color: var(--red);">4 desventajas de la IA</h2>
+      </div>
+
+      <div class="cards-grid">
+        <article class="card con">
+          <img src="https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?w=700&q=85" alt="Persona frente a cámaras y pantallas">
+          <div class="card-body">
+            <p class="card-kicker">Desventaja 01</p>
+            <h3>Riesgos de privacidad</h3>
+            <p>Algunas herramientas recopilan grandes cantidades de datos personales.</p>
+            <p class="example"><strong>Ejemplo:</strong> aplicaciones que guardan ubicación, voz, fotos o hábitos sin que el usuario lo note.</p>
+          </div>
+        </article>
+
+        <article class="card con">
+          <img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=700&q=85" alt="Noticias y desinformación">
+          <div class="card-body">
+            <p class="card-kicker">Desventaja 02</p>
+            <h3>Desinformación</h3>
+            <p>La IA puede generar textos, imágenes, audios o videos falsos que parecen reales.</p>
+            <p class="example"><strong>Ejemplo:</strong> una imagen creada con IA puede usarse para engañar en redes sociales.</p>
+          </div>
+        </article>
+
+        <article class="card con">
+          <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=700&q=85" alt="Personas en un entorno de trabajo">
+          <div class="card-body">
+            <p class="card-kicker">Desventaja 03</p>
+            <h3>Cambios en el empleo</h3>
+            <p>La automatización puede transformar trabajos y obligar a aprender nuevas habilidades.</p>
+            <p class="example"><strong>Ejemplo:</strong> tareas de atención al cliente pueden ser reemplazadas parcialmente por chatbots.</p>
+          </div>
+        </article>
+
+        <article class="card con">
+          <img src="https://images.unsplash.com/photo-1518186285589-2f7649de83e0?w=700&q=85" alt="Código y datos en una pantalla">
+          <div class="card-body">
+            <p class="card-kicker">Desventaja 04</p>
+            <h3>Sesgos y errores</h3>
+            <p>Si la IA aprende con datos incompletos o injustos, puede repetir errores o discriminar.</p>
+            <p class="example"><strong>Ejemplo:</strong> un sistema puede recomendar decisiones injustas si fue entrenado con información sesgada.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="reflection-wrap" id="reflexion">
+      <div class="section">
+        <div class="reflection">
+          <h2>Reflexión</h2>
+          <p>
+            La inteligencia artificial no es buena ni mala por sí misma: depende
+            del uso que le demos. Puede ayudarnos a aprender, crear y resolver
+            problemas, pero también requiere responsabilidad, ética y pensamiento
+            crítico. Lo importante es usarla como apoyo, no como reemplazo de
+            nuestras decisiones.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="fuentes">
+      <div class="sources">
+        <h2>Fuentes consultadas</h2>
+
+        <ul class="sources-list">
+          <li><a href="https://www.ibm.com/think/topics/artificial-intelligence" target="_blank">IBM - What Is Artificial Intelligence?</a></li>
+          <li><a href="https://www.ibm.com/think/insights/artificial-intelligence-advantages-disadvantages" target="_blank">IBM - Artificial Intelligence Advantages & Disadvantages</a></li>
+          <li><a href="https://www.unesco.org/es/digital-education/artificial-intelligence" target="_blank">UNESCO - Inteligencia artificial en la educación</a></li>
+          <li><a href="https://www.unicef.org/innocenti/generative-ai-risks-and-opportunities-children" target="_blank">UNICEF - Riesgos y oportunidades de la IA</a></li>
+          <li><a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank">NIST - AI Risk Management Framework</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-title">ALMM</div>
+    <div class="footer-lines">
+      <p>CECyTE 08 Colegio de Estudios Científicos y Tecnológicos Plantel 08</p>
+      <p>Cultura Digital II</p>
+      <p>Docente: José Ángel Lucanor Vásquez</p>
+      <p>Ciclo escolar: 2025-2026</p>
+    </div>
+  </footer>
+</body>
+</html>
